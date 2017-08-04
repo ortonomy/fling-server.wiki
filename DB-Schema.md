@@ -23,6 +23,7 @@
 * hours: int
 * rate: int
 * availability: ???
+* timezone: char[3]
 * deadlines_hit: int
 * deadlines_missed: int
 
