@@ -47,6 +47,7 @@
 * id: uuid
 * date_submitted: timestamp
 * date_updated: timestamp
+* author_id: uuid
 * title: text
 * body: text
 
