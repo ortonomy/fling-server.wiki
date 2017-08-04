@@ -18,7 +18,7 @@
 * phone: int
 * date_joined: timestamp
 * date_updated: timestamp
-* current_role: text
+* current_role: uuid
 * active: bool
 * hours: int
 * rate: int
