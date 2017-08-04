@@ -36,7 +36,7 @@
 * on_time: bool (Handling/tracking of deadlines, esp. within an ongoing project, is complicated and needs more thought.)
 
 ## Table: Reviews
-#### [has one: Project, has many: Freelancers, Reviews, Comments
+#### [has one: Project, has many: Freelancers, Reviews, Comments]
 * id: uuid
 * date_submitted: timestamp
 * date_updated: timestamp
