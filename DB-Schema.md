@@ -1,66 +1,79 @@
 # DB Schema for Postgres/Postgraphql Database
 
-## Table: Organizations
-#### [has many: Users, Freelancers, Projects]
-* id: uuid
-* admin: uuid
-* name: text
+type Organization {
+  id: String!
+  admin: String
+  name: String!
+  users: User @relation(name:"Users")
+  freelancers: Freelancer @relation(name:"Freelancers")
+  projects: Project @relation(name: "Projects")
+}
 
-## Table: Users
-#### [has many: Reviews, Comments, ??Projects]
-* id: uuid
-* name: text
-* email: text
-* password: text
-* admin: bool
+type User {
+  id: String!
+  name: String!
+  email: String!
+  password: String!
+  admin: boolean! @default(value:false)
+  reviews: Review @relation(name:"Reviews")
+  comments: Comment @relation(name:"Comments")
+}
 
-## Table: Freelancers 
-#### [has one: User, has many: Roles, Projects, Reviews, Comments]
-* id: uuid
-* firstname: text
-* lastname: text
-* fulltime: bool
-* email: text
-* phone: int
-* date_joined: timestamp
-* date_updated: timestamp
-* current_role: uuid
-* active: bool
-* hours: int
-* rate: int
-* availability: ???
-* timezone: char[3]
-* deadlines_hit: int
-* deadlines_missed: int
+type Freelancer { 
+  id: String!
+  firstname: String!
+  lastname: String!
+  fulltime: boolean! @default(value:false)
+  email: String
+  phone: String
+  date_joined: Datetime!
+  date_updated: Datetime!
+  current_role: Role! @relation(name:"Role")
+  active: bool! @default(value:true)
+  hours: Int
+  rate: Float
+  availability: ???
+  timezone: String!
+  past_roles: Role @relation(name:"PastRoles")
+  reviews: Review @relation(name:"Reviews")
+  comments: Comment @relation(name:"Comments")
+}
 
-## Table: Projects
-#### [has many: Freelancers, Reviews, Comments, Users]
-* id: uuid
-* date_opened: timestamp
-* date_completed: timestamp
-* active: bool
-* description: text
-* on_time: bool (Handling/tracking of deadlines, esp. within an ongoing project, is complicated and needs more thought.)
+type Project {
+  id: String!
+  date_opened: Datetime
+  date_completed: Datetime
+  active: Boolean! @default(value:false)
+  description: String
+  freelancers: Freelancer @relation(value:"Freelancers")
+  reviews: Review @relation(value:"Reviews")
+  comments: Comment @relation(value:"Comments")
+  users: User @relation(value:"Users")
+}
 
-## Table: Reviews
+type Reviews {
 #### [has one: Project, has many: Freelancers, Reviews, Comments]
-* id: uuid
-* date_submitted: timestamp
-* date_updated: timestamp
-* stars: int
-* review: text 
+  id: String!
+  date_submitted: Datetime
+  date_updated: Datetime
+  stars: Int
+  review: String 
+}
 
-## Table: Comments
+type Comment {
 * id: uuid
 * date_submitted: timestamp
 * date_updated: timestamp
 * author_id: uuid
 * title: text
 * body: text
+}
 
-## Table: Roles
-* id: uuid
-* title: text
-* rate: int
-* date_started: timestamp
-* date_ended: timestamp
+type Role {
+  id: String!
+  title: String!
+  rate: Int
+  date_started: Datetime
+  date_ended: Datetime
+  user: User @relation(name:"User")
+}
