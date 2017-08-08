@@ -1,5 +1,6 @@
 # DB Schema for Postgres/Postgraphql Database
 
+````
 type Organization {
   id: String!
   admin: String
@@ -19,8 +20,8 @@ type User {
   comments: Comment @relation(name:"Comments")
 }
 
-type Freelancer { 
-  id: String!
+type Freelancer { `
+  id: String!`
   firstname: String!
   lastname: String!
   fulltime: boolean! @default(value:false)
@@ -57,16 +58,16 @@ type Reviews {
   date_submitted: Datetime
   date_updated: Datetime
   stars: Int
-  review: String 
+  review: String
 }
 
 type Comment {
-* id: uuid
-* date_submitted: timestamp
-* date_updated: timestamp
-* author_id: uuid
-* title: text
-* body: text
+  id: uuid
+  date_submitted: timestamp
+  date_updated: timestamp
+  author_id: uuid
+  title: text
+  body: text
 }
 
 type Role {
@@ -77,3 +78,5 @@ type Role {
   date_ended: Datetime
   user: User @relation(name:"User")
 }
+
+````
