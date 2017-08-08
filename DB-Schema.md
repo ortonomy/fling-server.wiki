@@ -1,5 +1,11 @@
 # DB Schema for Postgres/Postgraphql Database
 
+## Table: Organizations
+#### [has many: Users, Freelancers, Projects]
+* id: uuid
+* admin: uuid
+* name: text
+
 ## Table: Users
 #### [has many: Reviews, Comments, ??Projects]
 * id: uuid
