@@ -3,11 +3,11 @@
 ````
 type Organization {
   id: String!
-  admin: String
+  admin: User @relation(name:"Admin")
   name: String!
-  users: User @relation(name:"Users")
-  freelancers: Freelancer @relation(name:"Freelancers")
-  projects: Project @relation(name: "Projects")
+  users: [User] @relation(name:"Users")
+  freelancers: [Freelancer] @relation(name:"Freelancers")
+  projects: [Project] @relation(name: "Projects")
 }
 
 type User {
@@ -16,12 +16,13 @@ type User {
   email: String!
   password: String!
   admin: boolean! @default(value:false)
-  reviews: Review @relation(name:"Reviews")
-  comments: Comment @relation(name:"Comments")
+  reviews: [Review] @relation(name:"Reviews")
+  comments: [Comment] @relation(name:"Comments")
+  organizations: [Organization] @relation(name:"Organizations")
 }
 
-type Freelancer { `
-  id: String!`
+type Freelancer { 
+  id: String!
   firstname: String!
   lastname: String!
   fulltime: boolean! @default(value:false)
