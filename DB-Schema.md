@@ -36,39 +36,43 @@ type Freelancer {
   rate: Float
   availability: ???
   timezone: String!
-  past_roles: Role @relation(name:"PastRoles")
-  reviews: Review @relation(name:"Reviews")
-  comments: Comment @relation(name:"Comments")
+  past_roles: [Role] @relation(name:"PastRoles")
+  reviews: [Review] @relation(name:"Reviews")
+  comments: [Comment] @relation(name:"Comments")
 }
 
 type Project {
   id: String!
-  date_opened: Datetime
+  date_opened: Datetime!
   date_completed: Datetime
   active: Boolean! @default(value:false)
   description: String
-  freelancers: Freelancer @relation(value:"Freelancers")
-  reviews: Review @relation(value:"Reviews")
-  comments: Comment @relation(value:"Comments")
-  users: User @relation(value:"Users")
+  freelancers: [Freelancer] @relation(name:"Freelancers")
+  reviews: [Review] @relation(name:"Reviews")
+  comments: [Comment] @relation(name:"Comments")
+  users: [User] @relation(name:"Users")
 }
 
-type Reviews {
-#### [has one: Project, has many: Freelancers, Reviews, Comments]
+type Review {
   id: String!
   date_submitted: Datetime
   date_updated: Datetime
-  stars: Int
-  review: String
+  stars: Int!
+  review: String!
+  project: Project @relation(name:"Project")
+  freelancer: Freelancer @relation(name:"Freelancer")
 }
 
 type Comment {
-  id: uuid
-  date_submitted: timestamp
-  date_updated: timestamp
+  id: String!
+  date_submitted: Datetime!
+  date_updated: Datetime
   author_id: uuid
-  title: text
-  body: text
+  title: String!
+  body: String!
+  author: User @relation(name:"User")
+  freelancer: Freelancer @relation(name:"Freelancer")
+  project: Project @relation(name:"Project")
 }
 
 type Role {
