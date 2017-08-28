@@ -18,11 +18,9 @@ CREATE TABLE flingapp.users(
    firstName TEXT DEFAULT 'Jane',
    lastName TEXT DEFAULT 'Doe',
    email TEXT DEFAULT 'name@example.com' UNIQUE,
-   password VARCHAR(255) NOT NULL,
+   password TEXT NOT NULL,
    admin BOOLEAN DEFAULT false
 );
-
-CREATE UNIQUE INDEX name ON table (column [, ...]);
 
 /* handle user having many orgs and orgs having many users */
 CREATE TABLE flingapp.user_org_map(  
