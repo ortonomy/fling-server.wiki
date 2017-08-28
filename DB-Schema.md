@@ -2,12 +2,13 @@
 Here's the proposed schema for building your own flingapp on PostgreSQL. Feel free to suggest modifications or improvements
 
 ```
+CREATE EXTENSION pgcrypto;
 CREATE SCHEMA IF NOT EXISTS flingapp;
   
 /* an organization that is using flingapp */
 CREATE TABLE flingapp.organizations(  
-   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-   name TEXT DEFAULT 'Unknown',
+   id UUID PRIMARY KEY NOT NULL DEFAULT gen_random_uuid(),
+   name TEXT NOT NULL DEFAULT 'Unknown',
    admin: uuid REFERENCES flingapp.users(id) ON DELETE RESTRICT;
 );
 
