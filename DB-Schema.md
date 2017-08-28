@@ -37,7 +37,7 @@ CREATE TABLE flingapp.freelancers(
    lastName TEXT DEFAULT 'Doe',
    isNS BOOLEAN NOT NULL DEFAULT true,
    location TEXT REFERENCES flingapp.country(id),
-   timezone TEXT REFERENCES flingapp.timezones(timezone)
+   timezone TEXT NOT NULL DEFAULT 'GMT 00:00 England/London'
 );
 
 /* roles for any freelancers within your organization */
@@ -73,13 +73,6 @@ CREATE TABLE flingapp.country(
    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
    country TEXT NOT NULL UNIQUE
 );
-
-/* freelancer timezones */
-CREATE TABLE flingapp.timezones(  
-   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-   timezone TEXT NOT NULL UNIQUE
-);
-
 
 /* freelancer employment status */
 CREATE TABLE flingapp.employment_status(  
