@@ -4,28 +4,39 @@ Here's the proposed schema for building your own flingapp on PostgreSQL. Feel fr
 ```
 CREATE SCHEMA IF NOT EXISTS flingapp;
   
+/* an organization that is using flingapp */
 CREATE TABLE flingapp.organizations(  
    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
    name TEXT DEFAULT 'Unknown',
    admin: uuid REFERENCES flingapp.users(id) ON DELETE RESTRICT;
 );
 
+/* our core app users */
 CREATE TABLE flingapp.users(  
    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-   firstName TEXT default 'Jane',
-   lastName TEXT default 'Doe',
-   email TEXT default 'name@example.com',
+   firstName TEXT DEFAULT 'Jane',
+   lastName TEXT DEFAULT 'Doe',
+   email TEXT DEFAULT 'name@example.com',
    password VARCHAR(255) NOT NULL,
-   admin BOOLEAN DEFAULT false,
-   organizations 
+   admin BOOLEAN DEFAULT false
 );
 
-CREATE TABLE flingapp.usersXorgs(  
+/* handle user having many orgs and orgs having many users */
+CREATE TABLE flingapp.user_org_map(  
    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
    organization UUID REFERENCES flingapp.organizations(id),
-   user UUID REFERENCES flingapp.users(id)
+   user UUID REFERENCES flingapp.users(id),
+   PRIMARY KEY(organization, user)
 );
 
+/* core data entity */
+CREATE TABLE flingapp.freelancers(  
+   id UUID DEFAULT gen_random_uuid(),
+   firstName TEXT DEFAULT 'John',
+   lastName TEXT DEFAULT 'Doe',
+);
+
+... more to come
 ```
 
 
