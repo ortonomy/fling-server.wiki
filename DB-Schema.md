@@ -22,7 +22,7 @@ CREATE TABLE flingapp.users(
    admin BOOLEAN DEFAULT false
 );
 
-/* handle user having many orgs and orgs having many users */
+/* many-to-many mapping of organization to users */
 CREATE TABLE flingapp.user_org_map(  
    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
    organization UUID REFERENCES flingapp.organizations(id),
@@ -32,9 +32,68 @@ CREATE TABLE flingapp.user_org_map(
 
 /* core data entity */
 CREATE TABLE flingapp.freelancers(  
-   id UUID DEFAULT gen_random_uuid(),
+   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
    firstName TEXT DEFAULT 'John',
    lastName TEXT DEFAULT 'Doe',
+   isNS BOOLEAN NOT NULL DEFAULT true,
+   location TEXT REFERENCES flingapp.country(id),
+   timezone TEXT REFERENCES flingapp.timezones(timezone)
+);
+
+/* roles for any freelancers within your organization */
+CREATE TABLE flingapp.freelancer_roles(  
+   id UUID DEFAULT gen_random_uuid(),
+   role TEXT NOT NULL UNIQUE
+);
+
+/* many-to-many mapping between freelancers and roles within your org */
+CREATE TABLE flingapp.freelancer_role_map(  
+   id UUID DEFAULT gen_random_uuid(),
+   role TEXT REFERENCES flingapp.freelancer_roles(role),
+   freelancer UUID NOT NULL REFERENCES flingapp.freelancers(id),
+   PRIMARY KEY (role, freelancer)
+);
+
+/* languages that the freelancer can deploy */
+CREATE TABLE flingapp.languages(  
+   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+   language TEXT NOT NULL UNIQUE
+);
+
+/* many-to-many mapping between languages and freelancers */
+CREATE TABLE flingapp.freelancer_languages_map(  
+   id UUID DEFAULT gen_random_uuid(),
+   language TEXT NOT NULL REFERENCES flingapp.languages(language),
+   freelancer UUID NOT NULL REFERENCES flingapp.freelancers(id),
+   PRIMARY KEY(language, freelancer)
+);
+
+/* freelancer location */
+CREATE TABLE flingapp.country(  
+   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+   country TEXT NOT NULL UNIQUE
+);
+
+/* freelancer timezones */
+CREATE TABLE flingapp.timezones(  
+   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+   timezone TEXT NOT NULL UNIQUE
+);
+
+
+/* freelancer employment status */
+CREATE TABLE flingapp.employment_status(  
+   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+   status TEXT NOT NULL UNIQUE
+);
+
+
+/* many-to-many mapping of freelancer and employment status */
+CREATE TABLE flingapp.freelancer_employment_status_map(  
+   id UUID DEFAULT gen_random_uuid(),
+   status TEXT NOT NULL REFERENCES flingapp.employment_status(status),
+   freelancer UUID NOT NULL REFERENCES flingapp.freelancers(id),
+   PRIMARY KEY(status, freelancer)
 );
 
 ... more to come
