@@ -1,4 +1,36 @@
-# DB Schema for Postgres/Postgraphql Database
+# PostgreSQL Schema
+Here's the proposed schema for building your own flingapp on PostgreSQL. Feel free to suggest modifications or improvements
+
+```
+CREATE SCHEMA IF NOT EXISTS flingapp;
+  
+CREATE TABLE flingapp.organizations(  
+   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+   name TEXT DEFAULT 'Unknown',
+   admin: uuid REFERENCES flingapp.users(id) ON DELETE RESTRICT;
+);
+
+CREATE TABLE flingapp.users(  
+   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+   firstName TEXT default 'Jane',
+   lastName TEXT default 'Doe',
+   email TEXT default 'name@example.com',
+   password VARCHAR(255) NOT NULL,
+   admin BOOLEAN DEFAULT false,
+   organizations 
+);
+
+CREATE TABLE flingapp.usersXorgs(  
+   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+   organization UUID REFERENCES flingapp.organizations(id),
+   user UUID REFERENCES flingapp.users(id)
+);
+
+```
+
+
+
+# PostgraphQL Type definitions 
 
 ````
 type Organization {
