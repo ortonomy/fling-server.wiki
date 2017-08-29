@@ -1,6 +1,8 @@
 # PostgreSQL Schema
-Here's the proposed schema for building your own flingapp on PostgreSQL. Feel free to suggest modifications or improvements
+Here's the proposed schema for building your own flingapp on PostgreSQL. Feel free to suggest modifications or improvements.
 
+We got an outline of the kind of data that our initial test client wants to collect, in this word document
+ 
 ```
 CREATE EXTENSION pgcrypto;
 CREATE SCHEMA IF NOT EXISTS flingapp;
