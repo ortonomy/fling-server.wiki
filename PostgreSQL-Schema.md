@@ -1,7 +1,7 @@
 # DB design
 This is the DB diagram as of 2018/02/28:
 
-// INSERT IMG HERE
+![db feb2018](fling-design/assets/db/db_20180228.png)
 
 # Schema
 See the current ``development`` schema at: https://github.com/ortonomy/fling-server/blob/development/db/schema/setup.sql 
