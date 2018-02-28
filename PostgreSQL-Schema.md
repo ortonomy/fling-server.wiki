@@ -7,13 +7,13 @@ This is the DB diagram as of 2018/02/28:
 See the current ``development`` schema at: https://github.com/ortonomy/fling-server/blob/development/db/schema/setup.sql 
 
 # Functions
+
 ## Auto-generated CRUD
 CRUD functions for almost every table are auto-generated when postgraphql server is run.
 
-
 ## Custom functions
-
 Custom functions in the DB include:
+
 ````
 GRANT EXECUTE ON FUNCTION flingapp.usr_register_user(text, text, text, text) to :flinganon;
 GRANT EXECUTE ON FUNCTION flingapp.usr_update_user_by_id(UUID, text, text, text, UUID) to :flingpgql;
