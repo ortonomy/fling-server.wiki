@@ -10,7 +10,9 @@ See the current ``development`` schema at: https://github.com/ortonomy/fling-ser
 ## Auto-generated CRUD
 CRUD functions for almost every table are auto-generated when postgraphql server is run.
 
+
 ## Custom functions
+
 Custom functions in the DB include:
 ````
 GRANT EXECUTE ON FUNCTION flingapp.usr_register_user(text, text, text, text) to :flinganon;
